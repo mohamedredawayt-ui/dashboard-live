@@ -1,0 +1,19 @@
+RewriteEngine On
+RewriteBase /
+
+# Allow CORS
+Header always set Access-Control-Allow-Origin "*"
+Header always set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+Header always set Access-Control-Allow-Headers "Content-Type, Authorization"
+
+# Redirect all requests to index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^api/(.*)$ api/$1 [L]
+
+# Handle API routes
+RewriteRule ^api/bookings/?$ api/bookings.php [L]
+RewriteRule ^api/workers/?$ api/workers.php [L]
+RewriteRule ^api/stats/?$ api/stats.php [L]
+RewriteRule ^api/visitors/?$ api/visitors.php [L]
+
